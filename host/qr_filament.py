@@ -291,6 +291,32 @@ def main():
 
 def handle_data_found(data, printer_id):
     log('  Processing QR code contents', OUTPUT_LEVEL_FULL)
+    
+    spoolman_id = -1
+    
+    if data.lower().startswith('web+spoolman:s-'):
+        try:
+            spoolman_id = int(data[15:])
+        except:
+            log('  Spoolman QR rejected - int conversion failed.')
+            return False
+            
+    url_pos = data.lower().find("/spool/show/")
+    if url_pos >= 0:
+        try:
+            spoolman_id = int(data[url_pos + 12:])
+        except:
+            log('  Spoolman QR rejected - int conversion failed.')
+            return False
+        
+    if spoolman_id > 0:
+        if check_if_printing(printer_id):
+            log('  Spoolman QR accepted, but printer is busy.', OUTPUT_LEVEL_FULL)
+        else:
+            log('  Spoolman QR accepted. Sending to printer.', OUTPUT_LEVEL_FULL)
+            send_gcode(f'_QRF_HANDLE_FILAMENT_SCAN SPOOL_ID={spoolman_id}', printer_id)
+        return True
+    
     data_split = data.split(':')
     if len(data_split) >= 3 or (len(data_split) == 2 and not PREFIX):
 
