@@ -27,12 +27,13 @@ primary_branch: master
 ```
 2. Via Fluidd or Mainsail's update manager, "Recover" and then fully update QR-Filament.
 3. Enter the following command in the console: `ENABLE_PLUGIN NAME=qr_filament`
+4. To avoid doubt, `REBOOT` is **not** required after enabling, disabling or updating this plugin; only `FIRMWARE_RESTART` is necessary.
 ### 2. Setting up the host device
 1. Copy the contents of the `host` folder to your PC, Mac or Raspberry Pi.
 2. Via PIP or your system's package manager, install the `opencv-python` and `qrcode` packages.
 3. Open `qr_filament.ini`, and replace the `127.0.0.1` placeholder with your printer's LAN IP address
 4. If you have multiple AD5Xes, you can add additional fields `PRINTER_1_IP`, `PRINTER_2_IP`, etc. You do not need to run seperate instances of the script for each printer.
-5. Run the "qr_filament.py" script. Optionally, configure it to automatically run in the background at all times.
+5. Run the "qr_filament.py" script. Optionally, configure it to automatically run as a service.
 ### 3. Label your spools
 1. Locate appropriate material/color labels for your spools in the `labels` folder.
 2. 2D print these, and attach them to the side of your spools. Make sure to consider whether the glue you are using will withstand the heat of your filament dryer, if applicable.
